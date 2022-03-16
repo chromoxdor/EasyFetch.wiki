@@ -16,7 +16,8 @@ There a 3 possible categories:
   3. **unit-name:** the unit-name of the unit that is actual selected. next to it is the signalstrength in dBm of this unit.
      * clicking it enters fullscreen mode on supported browsers
 
-  4. **menu and splitview buttons:** * the left button opens the unit-list 
+  4. **menu and splitview buttons:** 
+     * the left button opens the unit-list 
      * the right button opens the devices-page of the espeasy unit in a splitview for easier dashboard creation (on smartphones it overlays the page instead because of limited space). If long-clicked this button leaves easyfetch and directs to the tools page of the selected unit.
 
 <img width="399" alt="main" src="https://user-images.githubusercontent.com/33860956/158618125-4e73ae1f-a0f7-4cf1-87c2-982e93c036e8.png">
