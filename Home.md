@@ -1,11 +1,13 @@
 # easyfetch - dashboard for espeasy
 
 ## Overview:
-Easyfetch is a alternative dashboard for espeasy. It was created to have a quick and relatively simple way of visualizing data and interacting with the hardware (buttons & slider) in a browser. Especially where no bigger infrastructure like a homeautomation server is needed (the ability to write complex rules in espeasy and the ability of communication between the nodes via a simple p2p-network can often make a full blown home automation system unnecessary).
-
 The Dashboard consists of different elements with different purposes:
 
-  1. **main-section:** the tasks you have in espeasy are rendered here in tiles. There are a lot of options to customize these
+  1. **main-section:** the tasks you have in espeasy are rendered here in tiles. There are a lot of options to customize these.
+There a 3 possible categories: 
+     1. big-numbers
+     2. slider
+     3. the rest
 
   2. **unit-menu:** Here are all the units listed, that are connected via the controller called ESPEasy P2P Networking (https://espeasy.readthedocs.io/en/latest/Controller/C013.html)
      * next to the unitname is the unitnumber.
@@ -18,3 +20,9 @@ The Dashboard consists of different elements with different purposes:
      * the right button opens the devices-page of the espeasy unit in a splitview for easier dashboard creation (on smartphones it overlays the page instead because of limited space). If long-clicked this button leaves easyfetch and directs to the tools page of the selected unit.
 
 <img width="399" alt="main" src="https://user-images.githubusercontent.com/33860956/158618125-4e73ae1f-a0f7-4cf1-87c2-982e93c036e8.png">
+
+## Creating a Dashboard:
+
+Here you can see the corresponding devices page of the unit: "testesp":
+<img width="740" alt="main split" src="https://user-images.githubusercontent.com/33860956/158621473-f1e1525d-5028-4299-9bc5-15b2d6bc7ff9.png">
+
