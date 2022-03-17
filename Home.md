@@ -4,7 +4,7 @@
 The Dashboard consists of different elements with different purposes:
 
   1. **main-section:** the tasks you have in espeasy are rendered here in tiles. There are a lot of options to customize these.
-There a 3 possible categories: 
+There are 3 possible categories: 
      1. big-numbers
      2. slider
      3. the rest: buttons and "normal" tiles
@@ -75,13 +75,13 @@ The valuename needs to contain one of these phrases.
 
 These options needs to be at the and of the valuename:
 
-* Thingspeak (latest value of a field of a public channel ): &<thingspeakchannel>&<field>
+* Thingspeak (latest value of a field of a public channel ): &< thingspeakchannel >&< field >
 
-* vSlider / nvSlider: ?<min>?<max>?<step>
+* vSlider / nvSlider: ?< min >?< max >?< step >
 
 This options needs to be at the very end and of the valuename:
   (e.g. "iamaslider?0?100?0.5**?ms**)
-* unit of measurement: ?<UM>  
+* unit of measurement: ?< UM >  
 
 
 
