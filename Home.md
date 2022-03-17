@@ -28,7 +28,8 @@ Here you can see the corresponding devices page of the unit: "testesp":
 <img width="740" alt="main split" src="https://user-images.githubusercontent.com/33860956/158621473-f1e1525d-5028-4299-9bc5-15b2d6bc7ff9.png">
 
 ### Install:
-1. Download the fetch.html or better for limited space the fetch.html.gz to your computer
+
+1. Download the fetch.html or better for limited space the fetch.html.gz to your computer
 
 2. Use a browser and open your ESPEasy Device at http://<ESP_DEVICE_IP>
    (Note: replace <ESP_DEVICE_IP> with your device's Local IP Address)
@@ -43,9 +44,11 @@ Here you can see the corresponding devices page of the unit: "testesp":
 
 7. Press the "Upload" button.
 
-8. Repeat steps 4-7 for the custom esp.css file if you want. 
+8. Repeat steps 4-7 for the custom esp.css file if you want a custom css (e.g. darkmode). 
    - the file can be downloaded from here: https://github.com/chromoxdor/espeasy_custom-css
    - choose between dark only, light only and system dependent (auto)mode and and rename the file esp.css!
 
 Use your browser to view the new dashboard: http://<ESP_DEVICE_IP>/fetch.html
 You should now see all the ESPEasy device tasks and states.
+
+
