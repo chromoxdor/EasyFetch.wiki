@@ -7,7 +7,7 @@ The Dashboard consists of different elements with different purposes:
 There a 3 possible categories: 
      1. big-numbers
      2. slider
-     3. the rest
+     3. the rest: buttons and "normal" tiles
 
   2. **unit-menu:** Here are all the units listed, that are connected via the controller called ESPEasy P2P Networking (https://espeasy.readthedocs.io/en/latest/Controller/C013.html)
      * next to the unitname is the unitnumber.
@@ -50,5 +50,32 @@ Here you can see the corresponding devices page of the unit: "testesp":
 
 Use your browser to view the new dashboard: http://<ESP_DEVICE_IP>/fetch.html
 You should now see all the ESPEasy device tasks and states.
+
+### Display options overview:
+(options are case sensitive!)
+
+Options via taskname:
+The taskname needs to contain one of these phrases. E.g. 1bigVal, bigVal1, bigVal2, bigValtwo,...
+
+* dButtons   
+* bigVal / bigValC
+* vSlider / nvSlider
+* tSlider
+* XX
+
+Options via valuename:
+The valuename needs to contain one of these phrases.
+
+* btnState / btnStateC
+* clock,time,uhr,zeit
+* date,datum
+* year,jahr
+
+These options needs to be at the and of the valuename:
+
+Thingspeak (latest value of a field of a public channel ): &<thingspeakchannel>&<field>
+vSlider / ???
+
+
 
 
