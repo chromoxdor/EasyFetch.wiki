@@ -54,7 +54,8 @@ You should now see all the ESPEasy device tasks and states.
 ### Display options overview:
 (options are case sensitive!)
 
-Options via taskname:
+**Options via taskname:**
+
 The taskname needs to contain one of these phrases. E.g. 1bigVal, bigVal1, bigVal2, bigValtwo,...
 
 * dButtons   
@@ -63,7 +64,8 @@ The taskname needs to contain one of these phrases. E.g. 1bigVal, bigVal1, bigVa
 * tSlider
 * XX
 
-Options via valuename:
+**Options via valuename:**
+
 The valuename needs to contain one of these phrases.
 
 * btnState / btnStateC
@@ -73,8 +75,13 @@ The valuename needs to contain one of these phrases.
 
 These options needs to be at the and of the valuename:
 
-Thingspeak (latest value of a field of a public channel ): &<thingspeakchannel>&<field>
-vSlider / ???
+* Thingspeak (latest value of a field of a public channel ): &<thingspeakchannel>&<field>
+
+* vSlider / nvSlider: ?<min>?<max>?<step>
+
+This options needs to be at the very end and of the valuename:
+  (e.g. "iamaslider?0?100?0.5**?ms**)
+* unit of measurement: ?<UM>  
 
 
 
