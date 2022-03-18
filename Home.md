@@ -80,7 +80,7 @@ These options needs to be at the and of the valuename:
 * vSlider / nvSlider: ?< min >?< max >?< step >
 
 This options needs to be at the very end and of the valuename:
-  (e.g. "iamaslider?0?100?0.5**?ms**)
+  (e.g. "iamaslider?0?100?0.5?ms)
 * unit of measurement: ?< UM >  
 
 
