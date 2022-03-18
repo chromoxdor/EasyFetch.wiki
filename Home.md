@@ -29,7 +29,7 @@ Here you can see the corresponding devices page of the unit: "testesp":
 
 ### Install:
 
-1. Download the fetch.html or better for limited space the fetch.html.gz to your computer
+1. Download the fetch.html or better for limited space the fetch.html.gz to your computer. (It is also possible to name it index.htm or index.htm.gz to replace the main page)
 
 2. Use a browser and open your ESPEasy Device at http://<ESP_DEVICE_IP>
    (Note: replace <ESP_DEVICE_IP> with your device's Local IP Address)
@@ -40,7 +40,7 @@ Here you can see the corresponding devices page of the unit: "testesp":
 
 5. Press the "Upload" button.
 
-6. Press the "Browse..." button and select the dashboard.html file.
+6. Press the "Browse..." button and select the fetch.html file.
 
 7. Press the "Upload" button.
 
