@@ -58,7 +58,7 @@ You should now see all the ESPEasy device tasks and states.
 
 The taskname needs to contain one of these phrases. E.g. 1bigVal, bigVal1, bigVal2, bigValtwo,...
 
-* dButtons   
+* dButtons
 * bigVal / bigValC
 * vSlider / nvSlider
 * tSlider
@@ -72,6 +72,7 @@ The valuename needs to contain one of these phrases.
 * clock / time / uhr / zeit
 * date / datum
 * year / jahr
+* XX
 
 These options needs to be at the and of the valuename:
 
