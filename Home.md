@@ -69,9 +69,9 @@ The taskname needs to contain one of these phrases. E.g. 1bigVal, bigVal1, bigVa
 The valuename needs to contain one of these phrases.
 
 * btnState / btnStateC
-* clock,time,uhr,zeit
-* date,datum
-* year,jahr
+* clock / time / uhr / zeit
+* date / datum
+* year / jahr
 
 These options needs to be at the and of the valuename:
 
