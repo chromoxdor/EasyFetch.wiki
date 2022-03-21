@@ -45,11 +45,46 @@ Here you can see the corresponding devices page of the unit: "testesp":
 7. Press the "Upload" button.
 
 8. Repeat steps 4-7 for the custom esp.css file if you want a custom css (e.g. darkmode). 
-   - the file can be downloaded from here: https://github.com/chromoxdor/espeasy_custom-css
-   - choose between dark only, light only and system dependent (auto)mode and and rename the file esp.css!
+- the file can be downloaded from here: https://github.com/chromoxdor/espeasy_custom-css
+- choose between dark only, light only and system dependent (auto)mode and and rename the file esp.css!
 
 Use your browser to view the new dashboard: http://<ESP_DEVICE_IP>/fetch.html
 You should now see all the ESPEasy device tasks and states.
+
+### Display options:
+
+**1. ordinary Tile:**
+  - Each task is without further ado rendered as a tile. these tiles are ordered by there tasknumbers
+  - On the upper left is the taskname and aligned right if present are the valuenames and their values
+  - these tiles can be clicked and longclicked and trigger an event which can be accessed in rules
+    - if clicked short \<taskname>event and if longclicked \<taskname>long
+     - rulesexample: 
+       `on sensorevent do
+       dosomething
+       endon`
+  - Every value of a task can have its own unit. Therefore add “?\<unit>“ to the valuename (e.g. Temperature?°C or Humidity?H)
+    (Notice: ?% is not an option because you´ll get an error message in espeasy so H is translated to % when displayed.)
+  - You can hide valuenames and their values: add “XX” to the itemname (e.g. HumidityXX for name and value or for hiding only the name leave 
+    it empty or just name it “?°C” to keep the unit)
+
+    <img width="500" alt="s1" src="https://user-images.githubusercontent.com/33860956/159250534-96dcd024-1d28-44d0-9174-a84390819379.png">
+
+**2. Buttons:**
+  - Buttons are basically ordinary tiles where the valuenames/values are not rendered
+  - the have the ability to change their color depending on their state
+  - there are two options to generate a button tile:
+     1. Name the first value of a Task "btnState" (a button whose color is dependent of the btnState 0=no color 1=blue) or “btnStateC” (this button is independent from its state always blue)
+     ![button simple](https://user-images.githubusercontent.com/33860956/159255555-d7caea8e-4913-4a4b-98b7-f9a83e5c4f3c.png)
+
+     2. Name a dummy device something that consists "dButtons" and every value becomes a button. 
+        - You can add an option for colorbuttons with "?C"(see picture below)
+        - put "&\<unit_number>" to the send of the valuename to send this buttonevent to a specific device. (e.g. valuename "button?2" will result in this command: `SendTo,2,"event,ButtonEvent"`)
+        - put "&\A" to the send of the valuename and the event will be send to all connected nodes
+
+         <img width="700" alt="b1" src="https://user-images.githubusercontent.com/33860956/159254570-8156aadb-2216-4cc3-88fe-a43a4747743b.png">
+         <img width="200" alt="b1f" src="https://user-images.githubusercontent.com/33860956/159254576-76b425bc-58c5-4e3e-9142-5b04a39bde3a.png">
+
+            
 
 ### Display options overview:
 (options are case sensitive!)
@@ -76,13 +111,13 @@ The valuename needs to contain one of these phrases.
 
 These options needs to be at the and of the valuename:
 
-* Thingspeak (latest value of a field of a public channel ): &< thingspeakchannel >&< field >
+* Thingspeak (latest value of a field of a public channel ): &\<thingspeakchannel>&\<field>
 
-* vSlider / nvSlider: ?< min >?< max >?< step >
+* vSlider / nvSlider: ?\<min>?\<max>?\<step>
 
 This options needs to be at the very end and of the valuename:
   (e.g. "iamaslider?0?100?0.5?ms)
-* unit of measurement: ?< UM >  
+* unit of measurement: ?\<UM>  
 
 
 
