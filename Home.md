@@ -75,16 +75,62 @@ You should now see all the ESPEasy device tasks and states.
   - there are two options to generate a button tile:
      1. Name the first value of a Task "btnState" (a button whose color is dependent of the btnState 0=no color 1=blue) or “btnStateC” (this button is independent from its state always blue)
      ![button simple](https://user-images.githubusercontent.com/33860956/159255555-d7caea8e-4913-4a4b-98b7-f9a83e5c4f3c.png)
+     (the device here is a sonoff s20 and since we do not need the first button, since its the hardwarebutton, on our dahboard we can hide it with the "XX" option. the second button is the actual relay so the state changes depending on the gpio state)
 
      2. Name a dummy device something that consists "dButtons" and every value becomes a button. 
         - You can add an option for colorbuttons with "?C"(see picture below)
         - put "&\<unit_number>" to the send of the valuename to send this buttonevent to a specific device. (e.g. valuename "button?2" will result in this command: `SendTo,2,"event,ButtonEvent"`)
         - put "&\A" to the send of the valuename and the event will be send to all connected nodes
 
-         <img width="700" alt="b1" src="https://user-images.githubusercontent.com/33860956/159254570-8156aadb-2216-4cc3-88fe-a43a4747743b.png">
+         <img width="600" alt="b1" src="https://user-images.githubusercontent.com/33860956/159254570-8156aadb-2216-4cc3-88fe-a43a4747743b.png">
          <img width="200" alt="b1f" src="https://user-images.githubusercontent.com/33860956/159254576-76b425bc-58c5-4e3e-9142-5b04a39bde3a.png">
 
-            
+  - Alert: whenever the value of “btnState” / “btnStateC” or any value in a "dButtons" task is 2 the tile becomes red.
+
+**3. Slider**
+
+ - Slider: there are two types of slider. The “normal” slider and the “time set slider”
+ - to create a slider name a dummy device either "vSlider", "nvSlider" or "tSlider"
+
+    - The normal slider: There are two versions too.
+
+         1. The slider with values displayed: name a task something consisting of “vSlider” and every item will become a Slider with values shown while sliding
+
+         2. The slider with values hidden: name a task something consisting of “nvSlider”
+
+    - For both kinds of slider you can set a minimum, a maximum and the steps.
+    - To achieve this add ?<minimum>?<maximum>?<steps> to the itemname (e.g. slider?0?100?0.1)
+      Notice: if you use this you must use it altogether. Standard values if unset are min=0 max=1023 step=1.
+
+      <img width="600" alt="vS1" src="https://user-images.githubusercontent.com/33860956/159258001-6dcc11d5-e6cb-471e-b115-4cfb14c600e6.png">
+
+   - The time set slider: Name a task something consisting of “tSlider” and every item will become a time set slider.
+    - The time set slider stores the values of both times in one number. This makes it easier to store these values with the regulator - level 
+      control plugin since only one plugin for both values is needed
+    - This slider has two thumbs for two time values (e.g. on and off time). Both times are stored in the corresponding taskvalue. The code 
+      example shows how to make use of it:
+<pre><code>
+ On tSlider do
+  Let,1,[tSlider#Mo_Fr#D0.0]/60
+  Let,2,[tSlider#Mo_Fr#F]%60
+  Let,3,[tSlider#Mo_Fr]*10000-[tSlider#Mo_Fr#F]*10000)/60
+  Let,4,[var#3]%60
+  Let,3,[var#3]/60
+ endon
+
+ On Clock#Time=All,"[Var#1#F]:[Var#2#D2]" do
+  gpio,2,1
+  endon
+ On Clock#Time=All,"[Var#3#F]:[Var#4#D2]" do
+  gpio,2,0
+  endon
+</code></pre>
+
+
+<img width="600" alt="ts" src="https://user-images.githubusercontent.com/33860956/155342234-12436142-1813-47e9-a789-9c803c8763de.png">
+
+
+
 
 ### Display options overview:
 (options are case sensitive!)
@@ -111,13 +157,14 @@ The valuename needs to contain one of these phrases.
 
 These options needs to be at the and of the valuename:
 
-* Thingspeak (latest value of a field of a public channel ): &\<thingspeakchannel>&\<field>
+* Thingspeak (latest value of a field of a public channel ): "&\<thingspeakchannel>&\<field>"
 
-* vSlider / nvSlider: ?\<min>?\<max>?\<step>
+* vSlider / nvSlider: "?\<min>?\<max>?\<step>"
 
 This options needs to be at the very end and of the valuename:
   (e.g. "iamaslider?0?100?0.5?ms)
-* unit of measurement: ?\<UM>  
+* unit of measurement: "?\<UM>"  
+* dButtons: "&\<unit_number>" or "&\A"
 
 
 
